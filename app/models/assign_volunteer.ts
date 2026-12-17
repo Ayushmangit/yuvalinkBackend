@@ -5,6 +5,8 @@ import * as relations from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
 
 export default class AssignedVolunteer extends BaseModel {
+  static table = 'assigned_volunteers'
+
   @column({ isPrimary: true })
   declare id: number
 
@@ -20,6 +22,6 @@ export default class AssignedVolunteer extends BaseModel {
   @belongsTo(() => Incident)
   declare incident: relations.BelongsTo<typeof Incident>
 
-  @belongsTo(() => User)
+  @belongsTo(() => User, { foreignKey: 'volunteerId' })
   declare volunteer: relations.BelongsTo<typeof User>
 }

@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import { BaseModel, column, belongsTo } from '@adonisjs/lucid/orm'
 import User from './user.js'
 import Task from './task.js'
@@ -17,7 +18,19 @@ export default class TaskAssignment extends BaseModel {
   declare status: string
 
   @column()
-  declare respondedAt: Date
+  declare progressStage: string
+
+  @column()
+  declare notes: string | null
+
+  @column()
+  declare respondedAt: Date | null
+
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
 
   @belongsTo(() => User)
   declare user: relations.BelongsTo<typeof User>
@@ -25,4 +38,3 @@ export default class TaskAssignment extends BaseModel {
   @belongsTo(() => Task)
   declare task: relations.BelongsTo<typeof Task>
 }
-

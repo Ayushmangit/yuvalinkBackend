@@ -61,6 +61,15 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @column()
   declare activeTasks: number
 
+  @column()
+  declare declineCount: number
+
+  @column()
+  declare latitude: number | null
+
+  @column()
+  declare longitude: number | null
+
   @column({ serializeAs: null })
   declare password: string
 
